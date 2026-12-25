@@ -3,8 +3,12 @@ const LINKS = {
   linkedin: '#', // e.g. 'https://www.linkedin.com/in/your-profile'
   github: 'https://github.com/Chaishtabassi/Portfolio',
 };
-document.getElementById('linkedinLink').href = LINKS.linkedin;
-document.getElementById('githubLink').href = LINKS.github;
+// A button without a real link is hidden, so it never opens this page in a new tab
+[['linkedinLink', LINKS.linkedin], ['githubLink', LINKS.github]].forEach(([id, url]) => {
+  const el = document.getElementById(id);
+  if (url && url !== '#') el.href = url;
+  else el.remove();
+});
 
 // Year
 document.getElementById('year').textContent = new Date().getFullYear();
