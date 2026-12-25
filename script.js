@@ -1,6 +1,6 @@
 // ===== Edit your social links here =====
 const LINKS = {
-  linkedin: '#', // e.g. 'https://www.linkedin.com/in/your-profile'
+  linkedin: 'https://www.linkedin.com/in/chaishta-bassi-247b1420a',
   github: 'https://github.com/Chaishtabassi/Portfolio',
 };
 // A button without a real link is hidden, so it never opens this page in a new tab
