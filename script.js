@@ -1,0 +1,72 @@
+// ===== Edit your social links here =====
+const LINKS = {
+  linkedin: '#', // e.g. 'https://www.linkedin.com/in/your-profile'
+  github: '#',   // e.g. 'https://github.com/your-username'
+};
+document.getElementById('linkedinLink').href = LINKS.linkedin;
+document.getElementById('githubLink').href = LINKS.github;
+
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Sticky nav style
+const nav = document.getElementById('nav');
+const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Mobile menu
+const toggle = document.getElementById('menuToggle');
+const links = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  links.classList.toggle('open');
+  toggle.classList.toggle('open');
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open');
+  toggle.classList.remove('open');
+}));
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 80}ms`;
+  io.observe(el);
+});
+
+// Active nav link
+const sections = document.querySelectorAll('main section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a:not(.btn)');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+    }
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(s => spy.observe(s));
+
+// Typing effect
+const words = ['Mobile Application Engineer', 'Android & iOS Developer', 'Real-Time Systems Builder', 'UI/UX Enthusiast'];
+const typed = document.getElementById('typed');
+let w = 0, c = words[0].length, deleting = true;
+function type() {
+  const word = words[w];
+  typed.textContent = word.slice(0, c);
+  if (deleting) {
+    c--;
+    if (c < 0) { deleting = false; w = (w + 1) % words.length; c = 0; }
+  } else {
+    c++;
+    if (c > words[w].length) { deleting = true; setTimeout(type, 1800); return; }
+  }
+  setTimeout(type, deleting ? 40 : 85);
+}
+setTimeout(type, 2200);
