@@ -1,7 +1,7 @@
 // ===== Edit your social links here =====
 const LINKS = {
   linkedin: '#', // e.g. 'https://www.linkedin.com/in/your-profile'
-  github: '#',   // e.g. 'https://github.com/your-username'
+  github: 'https://github.com/Chaishtabassi/Portfolio',
 };
 document.getElementById('linkedinLink').href = LINKS.linkedin;
 document.getElementById('githubLink').href = LINKS.github;
